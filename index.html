@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Rápido IDE × DICOM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
+  :root {
+    --azul-escuro: #003A79;
+    --azul-claro: #008BC9;
+    --azul-medio: #0C63AA;
+    --cinza: #AFAEB4;
+    --cinza-claro: #D7D9DD;
+    --branco: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--azul-escuro);
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 320px; height: 320px;
+    border: 80px solid rgba(0,139,201,.18);
+    border-radius: 0;
+    transform: rotate(45deg);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: 160px;
+    width: 3px; height: 160px;
+    background: var(--azul-claro);
+    transform: rotate(30deg);
+  }
+  .logo-area { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .logo-v {
+    display: flex; align-items: flex-end; gap: 3px;
+  }
+  .v-left {
+    width: 22px; height: 28px;
+    background: var(--azul-escuro);
+    border: 2px solid var(--branco);
+    clip-path: polygon(0 0, 100% 0, 60% 100%, 0 100%);
+  }
+  .v-right {
+    width: 18px; height: 22px;
+    background: var(--azul-claro);
+    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .logo-text {
+    font-size: 22px; font-weight: 900;
+    color: var(--branco); letter-spacing: 2px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 900;
+    color: var(--branco); line-height: 1.1;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .header h1 span { color: var(--azul-claro); }
+  .header .subtitle {
+    font-size: 13px; font-weight: 400;
+    color: var(--cinza); margin-top: 6px;
+    text-transform: uppercase; letter-spacing: 1.5px;
+  }
+
+  /* ── ESSÊNCIA ── */
+  .essencia {
+    background: var(--azul-claro);
+    padding: 14px 48px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .essencia .icon { font-size: 18px; }
+  .essencia p {
+    font-size: 13px; font-weight: 600;
+    color: var(--branco); letter-spacing: .5px;
+    font-style: italic;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── CARD BASE ── */
+  .card {
+    background: var(--branco);
+    border-radius: 4px;
+    padding: 24px 24px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--azul-claro);
+  }
+  .card.dark-card {
+    background: var(--azul-escuro);
+    color: var(--branco);
+  }
+  .card.dark-card::before { background: var(--azul-claro); }
+
+  .card-label {
+    font-size: 10px; font-weight: 800;
+    color: var(--azul-claro); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .dark-card .card-label { color: rgba(255,255,255,.55); }
+
+  .card h2 {
+    font-size: 18px; font-weight: 900;
+    color: var(--azul-escuro); line-height: 1.2;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .dark-card h2 { color: var(--branco); }
+
+  /* ── WHEN card (full width) ── */
+  .card.full { grid-column: 1 / -1; }
+
+  /* tags grid */
+  .tags-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .tag-group { }
+  .tag-group h3 {
+    font-size: 11px; font-weight: 700;
+    color: var(--azul-escuro);
+    text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 4px; margin-bottom: 8px;
+  }
+  .tag-group ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .tag-group ul li {
+    font-size: 12px; color: #444;
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  .tag-group ul li::before {
+    content: '›';
+    color: var(--azul-claro);
+    font-weight: 700; font-size: 14px;
+    line-height: 1.2; flex-shrink: 0;
+  }
+
+  .highlight-tip {
+    margin-top: 14px;
+    background: #EBF5FB;
+    border-left: 3px solid var(--azul-claro);
+    padding: 10px 14px;
+    font-size: 12px; color: var(--azul-medio);
+    font-weight: 600; border-radius: 0 4px 4px 0;
+  }
+
+  /* ── FLOW card ── */
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 14px; top: 30px;
+    width: 2px; height: calc(100% - 2px);
+    background: var(--cinza-claro);
+  }
+  .step-num {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--azul-claro);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    color: var(--branco);
+    position: relative; z-index: 1;
+  }
+  .step-body { padding-bottom: 14px; }
+  .step-body strong {
+    display: block;
+    font-size: 12px; font-weight: 800;
+    color: var(--azul-escuro); margin-bottom: 2px;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .step-body p {
+    font-size: 11.5px; color: #555; line-height: 1.4;
+  }
+
+  /* ── BRIEFING card ── */
+  .briefing-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .brief-item {
+    background: #f0f5fa;
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brief-icon {
+    font-size: 18px; flex-shrink: 0;
+  }
+  .brief-text strong {
+    display: block;
+    font-size: 11px; font-weight: 800;
+    color: var(--azul-escuro); text-transform: uppercase; letter-spacing: .5px;
+  }
+  .brief-text span {
+    font-size: 10.5px; color: #666;
+  }
+
+  /* ── ROLES card ── */
+  .roles {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .role-box {
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+  .role-box.ide { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+  .role-box.dicom { background: var(--azul-claro); }
+  .role-box h3 {
+    font-size: 13px; font-weight: 900;
+    color: var(--branco);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .role-box h3 .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--branco); opacity: .6;
+  }
+  .role-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .role-box ul li {
+    font-size: 11.5px; color: rgba(255,255,255,.88);
+    display: flex; align-items: flex-start; gap: 6px; line-height: 1.3;
+  }
+  .role-box ul li::before {
+    content: '→'; font-size: 11px; flex-shrink: 0;
+    color: rgba(255,255,255,.5); margin-top: 1px;
+  }
+
+  /* ── CONTACT card ── */
+  .contact-block {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #EBF5FB; padding: 10px 14px; border-radius: 4px;
+  }
+  .contact-icon { font-size: 20px; }
+  .contact-text strong {
+    display: block; font-size: 11px; font-weight: 800;
+    color: var(--azul-escuro); text-transform: uppercase; letter-spacing: .5px;
+  }
+  .contact-text span {
+    font-size: 12px; color: var(--azul-claro); font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--azul-escuro);
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer p {
+    font-size: 11px; color: rgba(255,255,255,.5);
+  }
+  .footer strong {
+    font-size: 12px; font-weight: 800;
+    color: var(--azul-claro); letter-spacing: 1px;
+  }
+
+  /* ── MISSING INFO ── */
+  .missing {
+    grid-column: 1/-1;
+    background: #fff8e1;
+    border: 1.5px dashed #f0b429;
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 12px; color: #7a5800;
+    line-height: 1.6;
+  }
+  .missing strong { font-weight: 800; }
+
+  @media (max-width: 640px) {
+    .wrapper { grid-template-columns: 1fr; }
+    .card.full { grid-column: 1; }
+    .tags-grid { grid-template-columns: 1fr; }
+    .briefing-items { grid-template-columns: 1fr; }
+    .roles { grid-template-columns: 1fr; }
+    .header { padding: 24px; }
+    .footer { padding: 16px 24px; flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-area">
+    <div class="logo-v">
+      <div class="v-left"></div>
+      <div class="v-right"></div>
+    </div>
+    <span class="logo-text">FGV</span>
+  </div>
+  <h1>Guia Rápido<br><span>IDE × DICOM</span></h1>
+  <p class="subtitle">Como acionar, o que informar e o que esperar</p>
+</div>
+
+<!-- ESSÊNCIA -->
+<div class="essencia">
+  <span class="icon">💡</span>
+  <p>"A DICOM potencializa as iniciativas do IDE — quanto antes envolver, melhor o resultado."</p>
+</div>
+
+<!-- GRID -->
+<div class="wrapper">
+
+  <!-- ① QUANDO ACIONAR — full width -->
+  <div class="card full">
+    <div class="card-label">Seção 1</div>
+    <h2>Quando Acionar a DICOM?</h2>
+    <div class="tags-grid">
+      <div class="tag-group">
+        <h3>📢 Comunicação</h3>
+        <ul>
+          <li>Divulgação de cursos e eventos</li>
+          <li>Posts, e-mails, banners</li>
+          <li>Comunicados institucionais</li>
+        </ul>
+      </div>
+      <div class="tag-group">
+        <h3>🌐 Presença Digital</h3>
+        <ul>
+          <li>Redes sociais</li>
+          <li>Sites e landing pages</li>
+          <li>Disparos de e-mail / CRM</li>
+        </ul>
+      </div>
+      <div class="tag-group">
+        <h3>🎯 Estratégia & Marca</h3>
+        <ul>
+          <li>Planejamento e posicionamento</li>
+          <li>Vídeos e apresentações</li>
+          <li>Uso da marca FGV</li>
+          <li>Releases e imprensa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-tip">
+      💬 Sempre que houver dúvida, envolva a DICOM — o quanto antes, melhor.
+    </div>
+  </div>
+
+  <!-- ② FLUXO -->
+  <div class="card">
+    <div class="card-label">Seção 2</div>
+    <h2>Como Funciona o Fluxo?</h2>
+    <div class="flow-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Identificar a necessidade</strong>
+          <p>Defina objetivo, público e prazo antes de acionar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Acionar a DICOM</strong>
+          <p>Entre em contato com o ponto focal assim que tiver as informações essenciais.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Alinhamento</strong>
+          <p>Briefing detalhado, validação de contexto e definição de entregas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Desenvolvimento</strong>
+          <p>Criação e execução das peças.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Validação</strong>
+          <p>Ajustes e aprovação conjunta IDE + DICOM.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Publicação & Resultados</strong>
+          <p>Entrega, publicação e acompanhamento de performance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ O QUE INFORMAR -->
+  <div class="card">
+    <div class="card-label">Seção 3</div>
+    <h2>O que Informar à DICOM?</h2>
+    <div class="briefing-items">
+      <div class="brief-item">
+        <div class="brief-icon">🎯</div>
+        <div class="brief-text">
+          <strong>Objetivo</strong>
+          <span>O que precisa ser alcançado?</span>
+        </div>
+      </div>
+      <div class="brief-item">
+        <div class="brief-icon">👥</div>
+        <div class="brief-text">
+          <strong>Público-alvo</strong>
+          <span>Para quem é a comunicação?</span>
+        </div>
+      </div>
+      <div class="brief-item">
+        <div class="brief-icon">💬</div>
+        <div class="brief-text">
+          <strong>Mensagem principal</strong>
+          <span>O que precisa ficar claro?</span>
+        </div>
+      </div>
+      <div class="brief-item">
+        <div class="brief-icon">📅</div>
+        <div class="brief-text">
+          <strong>Prazo</strong>
+          <span>Quando precisa estar pronto?</span>
+        </div>
+      </div>
+      <div class="brief-item">
+        <div class="brief-icon">💰</div>
+        <div class="brief-text">
+          <strong>Budget</strong>
+          <span>Há verba disponível?</span>
+        </div>
+      </div>
+      <div class="brief-item">
+        <div class="brief-icon">📡</div>
+        <div class="brief-text">
+          <strong>Canais</strong>
+          <span>Já tem preferências?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ CONTATO -->
+  <div class="card">
+    <div class="card-label">Seção 4</div>
+    <h2>Canais de Atendimento</h2>
+    <div class="contact-block">
+      <div class="contact-item">
+        <div class="contact-icon">🙋</div>
+        <div class="contact-text">
+          <strong>Ponto Focal DICOM</strong>
+          <span>A definir</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-text">
+          <strong>E-mail / Canal oficial</strong>
+          <span>A definir</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏱️</div>
+        <div class="contact-text">
+          <strong>Prazo mínimo de acionamento</strong>
+          <span>⚠️ Recomendado: indicar antecedência ideal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ PAPÉIS — dark full width -->
+  <div class="card dark-card full">
+    <div class="card-label">Seção 5</div>
+    <h2>Papéis e Responsabilidades</h2>
+    <div class="roles">
+      <div class="role-box ide">
+        <h3><span class="dot"></span> IDE</h3>
+        <ul>
+          <li>Define objetivo e contexto da demanda</li>
+          <li>Fornece informações e conteúdo</li>
+          <li>Valida entregas e alinha internamente</li>
+          <li>Sinaliza mudanças de escopo com antecedência</li>
+        </ul>
+      </div>
+      <div class="role-box dicom">
+        <h3><span class="dot"></span> DICOM</h3>
+        <ul>
+          <li>Planeja e executa a comunicação</li>
+          <li>Orienta sobre estratégia e canais</li>
+          <li>Garante consistência da marca FGV</li>
+          <li>Acompanha resultados e performance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO DE INFORMAÇÕES FALTANTES -->
+  <div class="missing">
+    <strong>⚠️ Informações a complementar antes de publicar este guia:</strong><br>
+    1. <strong>Contatos da DICOM</strong> — nome do ponto focal, e-mail e canal oficial (WhatsApp/Teams?).<br>
+    2. <strong>Prazo mínimo de acionamento</strong> — quantos dias de antecedência o IDE deve acionar para cada tipo de demanda (ex: post simples = 3 dias; campanha = 15 dias)?<br>
+    3. <strong>Escopo de serviços do IDE</strong> — há demandas específicas do IDE que a DICOM ainda não atende e que deveriam ser sinalizadas (ex: pesquisa, publicações acadêmicas)?<br>
+    4. <strong>SLA/expectativas</strong> — em quanto tempo a DICOM retorna após o acionamento?
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Produzido pela <strong>DICOM — Diretoria de Comunicação e Marketing</strong></p>
+  <p style="color:rgba(255,255,255,.3); font-size:10px;">FGV · Fundação Getulio Vargas</p>
+</div>
+
+</body>
+</html>
